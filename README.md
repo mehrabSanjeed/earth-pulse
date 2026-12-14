@@ -23,6 +23,7 @@
 - **Traffic charts:** counts by altitude band for areas you save
 - **Notifications:** get told when a watched aircraft becomes active
 - **Accounts:** sign up and log in, with user and admin roles
+- **Live ship positions:** AIS vessels shown on the globe with type colours and reported voyage details
 
 ## How it's built
 
@@ -38,7 +39,9 @@ React + MapLibre  ──/api──▶  Express  ──▶  public ADS-B feeds
 
 ## Team
 
-A three-person project for CSE471. The Air module and the shared foundation (map, accounts, layer system) are by [@sajirhtml](https://github.com/sajirhtml). The Water and Land modules are the other two members' parts and haven't been started yet.
+A three-person project for CSE471. The Air module and the shared foundation (map, accounts, layer system) are by [@sajirhtml](https://github.com/sajirhtml). The Water and Land modules are owned by the other two members.
+
+The Water layer reads live position snapshots and selected-vessel details from [Open Waters AIS](https://openwaters.io/api/ais/). Position data refreshes for the visible area every 15 seconds; AIS may omit destination or type until a vessel reports it.
 
 ## Run it locally
 
