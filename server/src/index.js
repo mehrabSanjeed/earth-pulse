@@ -12,6 +12,5 @@ const port = process.env.PORT || 3000
 app.listen(port, (error) => {
   if (error) throw error // for example, the port is already in use
   console.log(`Earth Pulse server on http://localhost:${port}`)
-  if (process.env.DATABASE_URL) startRecorder() // Air: saves where watched aircraft are, once a minute
-  else console.warn('DATABASE_URL is not set; skipping the database-backed aircraft recorder')
+  startRecorder() // Air: saves where watched aircraft are, once a minute
 })

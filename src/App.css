@@ -353,15 +353,6 @@ ul { padding: 0; list-style: none; }
 }
 .data-grid dt { color: var(--muted); font-size: 12px; }
 .data-grid dd { margin-top: 6px; overflow-wrap: anywhere; font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
-.water-destination { grid-column: 1 / -1; }
-.water-type-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; color: var(--muted); font: 11px var(--mono); }
-.water-type-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.water-type-legend i { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
-.water-type-legend i.cargo { background: #38bdf8; }
-.water-type-legend i.tanker { background: #fb7185; }
-.water-type-legend i.passenger { background: #a78bfa; }
-.water-type-legend i.fishing { background: #f59e0b; }
-.water-attribution a { color: var(--accent); }
 .card-title + .card-note { margin-top: 10px; }
 .card-note { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .layer-error { background: linear-gradient(160deg, rgba(226, 104, 92, .16), rgba(226, 104, 92, .03) 60%), var(--glass-fill); }

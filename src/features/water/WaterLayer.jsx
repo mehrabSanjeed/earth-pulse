@@ -3,6 +3,7 @@ import { useViewport } from '../../shared/map/mapContext'
 import { EMPTY_COLLECTION, sdfIcon, useGeoJsonSource, useMapClick, useMapImage, useMapLayer } from '../../shared/map/mapHooks'
 import MapLabel from '../../shared/map/MapLabel'
 import { useReportStatus, useSelection } from '../../shared/layers/layerContext'
+import './water.css'
 
 const REFRESH_MS = 15000
 const SHIP_PATH = 'M12 2 20 10h-3l1 7 3 3H3l3-3 1-7H4l8-8Zm-2 10-1 5h6l-1-5h-4Z'
@@ -99,14 +100,14 @@ function numberOrDash(value, suffix = '') {
 
 export default function WaterLayer() {
   const viewport = useViewport()
-  const { selectedId, select } = useSelection()
+  const { selectedId, select, isFree } = useSelection()
   const [feed, setFeed] = useState({ features: [], state: 'loading', updatedAt: null, message: '' })
-  const [details, setDetails] = useState(null)
-  const [detailsError, setDetailsError] = useState('')
+  const [detailsState, setDetailsState] = useState({ mmsi: null, data: null, error: '' })
   const lastFeatures = useRef([])
   const mmsi = selectedId == null ? null : String(selectedId)
   const selectedIdRef = useRef(selectedId)
-  useEffect(() => { selectedIdRef.current = selectedId }, [selectedId])
+  const isFreeRef = useRef(isFree)
+  useEffect(() => { selectedIdRef.current = selectedId; isFreeRef.current = isFree }, [selectedId, isFree])
   const featureCollection = useMemo(() => vesselCollection(feed.features, mmsi), [feed.features, mmsi])
   const selected = useMemo(
     () => feed.features.find((feature) => String(feature.properties?.mmsi) === mmsi) ?? null,
@@ -114,6 +115,8 @@ export default function WaterLayer() {
   )
   const properties = selected?.properties ?? {}
   const kind = vesselKind(properties.type)
+  const details = detailsState.mmsi === mmsi ? detailsState.data : null
+  const detailsError = detailsState.mmsi === mmsi ? detailsState.error : ''
 
   useMapImage('water-ship', () => sdfIcon(SHIP_PATH))
   useGeoJsonSource('water-vessels', featureCollection ?? EMPTY_COLLECTION)
@@ -146,7 +149,7 @@ export default function WaterLayer() {
           if (!active) return
           lastFeatures.current = features
           setFeed({ features, state: 'live', updatedAt: new Date(), message: '' })
-          if (selectedIdRef.current == null && features.length) select(String(features[0].properties.mmsi))
+          if (isFreeRef.current && selectedIdRef.current == null && features.length) select(String(features[0].properties.mmsi))
         })
         .catch((error) => {
           if (!active || error.name === 'AbortError') return
@@ -162,7 +165,6 @@ export default function WaterLayer() {
         })
     }
 
-    setFeed((current) => ({ ...current, state: current.features.length ? current.state : 'loading', message: '' }))
     load()
     const onVisibility = () => {
       if (!document.hidden) {
@@ -181,8 +183,6 @@ export default function WaterLayer() {
   }, [viewport, refresh, select])
 
   useEffect(() => {
-    setDetails(null)
-    setDetailsError('')
     if (!mmsi) return undefined
     const controller = new AbortController()
     fetch(`/api/water/vessels/${encodeURIComponent(mmsi)}`, { signal: controller.signal })
@@ -190,9 +190,9 @@ export default function WaterLayer() {
         if (!response.ok) throw new Error(`Vessel details returned ${response.status}`)
         return response.json()
       })
-      .then((payload) => setDetails(payload.properties ?? payload))
+      .then((payload) => setDetailsState({ mmsi, data: payload.properties ?? payload, error: '' }))
       .catch((error) => {
-        if (error.name !== 'AbortError') setDetailsError('Reported voyage details are temporarily unavailable.')
+        if (error.name !== 'AbortError') setDetailsState({ mmsi, data: null, error: 'Reported voyage details are temporarily unavailable.' })
       })
     return () => controller.abort()
   }, [mmsi])
