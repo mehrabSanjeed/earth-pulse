@@ -1,0 +1,9 @@
+.water-destination { grid-column: 1 / -1; }
+.water-type-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; color: var(--muted); font: 11px var(--mono); }
+.water-type-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.water-type-legend i { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+.water-type-legend i.cargo { background: #38bdf8; }
+.water-type-legend i.tanker { background: #fb7185; }
+.water-type-legend i.passenger { background: #a78bfa; }
+.water-type-legend i.fishing { background: #f59e0b; }
+.water-attribution a { color: var(--accent); }
