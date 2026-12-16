@@ -1,13 +1,9 @@
-// Land module (Member 3). Add your URLs here; they start with /api/land.
-// Put the functions they run in a controller.js next to this file.
-//
-//   import { listPlaces } from './controller.js'
-//   import { requireLogin } from '../../shared/requireLogin.js'
-//   router.get('/places', requireLogin, listPlaces)
-//
-// API keys go in server/.env and are read with process.env.YOUR_KEY_NAME.
+// Land module (Member 3). These URLs start with /api/land.
 import { Router } from 'express'
+import { getAddress } from './controller.js'
 
 const router = Router()
+
+router.get('/address', getAddress)
 
 export default router
